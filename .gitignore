@@ -1,0 +1,21 @@
+# Keep render output, local editor state and audio out of the project.
+*.blend[0-9]*
+*.blend@
+*.blend.*
+/Frames/
+/frames/
+/Master/
+/render/
+/renders/
+*.mp4
+*.exr
+*.flac
+*.wav
+*.mp3
+*.m4a
+*.log
+*.tmp
+.env
+.env.*
+__pycache__/
+.DS_Store
