@@ -1,34 +1,36 @@
-# 雨过白道门 · T71
+# After the Rain at the White Road Gate · T71
 
-用 Blender 制作的《BLEACH》尸魂界三维环境漫游。镜头从流魂街穿过白道门，绕过两道院墙后升空，俯瞰瀞灵廷。经过忏罪宫时，镜头边转弯边下降，沿高桥抵达双殛之丘。
+**A single-take flythrough of Soul Society from *BLEACH*, created in Blender.**
 
-**45 秒 · 24 fps · 1,080 帧 · 一镜到底**
+45 seconds · 24 fps · 1,080 frames
 
-[![瀞灵廷全景，双殛之丘与忏罪宫之间的高桥](gallery/F0478.jpg)](gallery/F0478.jpg)
+The camera leaves Rukongai, passes through the White Road Gate and weaves around two courtyard walls. It rises above the rooftops of the Seireitei, then turns past the Senzaikyū and descends onto the bridge to Sōkyoku Hill.
 
-*第 478 帧 · 19.88 秒 · 从内街升空，环城街区、双殛之丘与忏罪宫进入同一画面。*
+[![Aerial view of the Seireitei, with the bridge connecting Sōkyoku Hill and the Senzaikyū](gallery/F0478.jpg)](gallery/F0478.jpg)
 
-[下载与打开](#下载与打开) · [建模脚本索引](modeling/README.md) · [渲染设置](#渲染设置)
+*Frame 478 · 19.88 s · The camera clears the rooftops, revealing the city's concentric streets, Sōkyoku Hill and the Senzaikyū.*
 
-## 镜头选帧
+[Open the scene](#open-the-scene) · [Modeling and camera scripts](modeling/README.md) · [Render settings](#render-settings)
 
-六张图均由 T71 成片的 16 位 PNG 源帧转存为 JPEG，保留 2560 × 1440 原始构图。点击图片可查看大图，帧号与 Blender 时间线一致。
+## Selected frames
 
-| 第 1 帧 · 流魂街 | 第 92 帧 · 白道门 |
+These six JPEGs come from the final 16-bit PNG sequence. Click any image to view it at 2560 × 1440. Frame numbers match the Blender timeline.
+
+| Frame 1 · Rukongai | Frame 92 · White Road Gate |
 | --- | --- |
-| [![雨后的茶铺与流魂街](gallery/F0001.jpg)](gallery/F0001.jpg) | [![白道门外的石灯与门板](gallery/F0092.jpg)](gallery/F0092.jpg) |
-| **第 194 帧 · 门内第一院** | **第 752 帧 · 高桥** |
-| [![白墙、石灯和积水倒影](gallery/F0194.jpg)](gallery/F0194.jpg) | [![沿桥面接近双殛之丘](gallery/F0752.jpg)](gallery/F0752.jpg) |
+| [![Teahouses along a rain-soaked street in Rukongai](gallery/F0001.jpg)](gallery/F0001.jpg) | [![Stone lanterns flanking the White Road Gate](gallery/F0092.jpg)](gallery/F0092.jpg) |
+| **Frame 194 · First courtyard** | **Frame 752 · The high bridge** |
+| [![White walls and a stone lantern reflected in puddles](gallery/F0194.jpg)](gallery/F0194.jpg) | [![Looking across the bridge toward Sōkyoku Hill](gallery/F0752.jpg)](gallery/F0752.jpg) |
 
-[![双殛之丘的收尾画面](gallery/F1080.jpg)](gallery/F1080.jpg)
+[![The final view from the summit of Sōkyoku Hill](gallery/F1080.jpg)](gallery/F1080.jpg)
 
-*第 1080 帧 · 44.96 秒 · 镜头在双殛之丘停稳。*
+*Frame 1080 · 44.96 s · The camera comes to rest on Sōkyoku Hill.*
 
-## 下载与打开
+## Open the scene
 
-本仓库提供可编辑的 [SoulSociety.blend](SoulSociety.blend)。场景包含网格、材质、灯光、相机动画和 72 张内嵌图像。无需额外的素材目录、建模脚本或 Blender 插件。
+[SoulSociety.blend](SoulSociety.blend) contains the editable meshes, materials, lighting, camera animation and all 72 packed images. You can open it without an external asset folder, setup scripts or Blender add-ons.
 
-先安装 [Git LFS](https://git-lfs.com/)，再在终端执行以下命令。
+Install [Git LFS](https://git-lfs.com/), then run these commands in a terminal.
 
 ```sh
 git clone https://github.com/Durixas/SoulSociety-Blender.git
@@ -38,35 +40,39 @@ git lfs pull
 git lfs fsck
 ```
 
-工程文件大小为 **1,332,872,786 字节**。如果本地文件只有数百字节，说明下载到的是 Git LFS 指针。请在仓库目录中执行上面的 LFS 命令获取完整文件。
+The full `.blend` file is **1,332,872,786 bytes**. If your copy is only a few hundred bytes, you have a Git LFS pointer. Run the three `git lfs` commands above from the repository root to download and verify the scene.
 
-1. 用 Blender 4.5.15 LTS 打开 `SoulSociety.blend`，将时间线定位到第 1 帧。
-2. 在 3D 视图中按小键盘 `0` 切换到相机视图，按空格播放。也可以跳到[选帧](#镜头选帧)标注的位置查看构图。
-3. 工程包含整座城市和远山森林，首次读取需要一些时间。检查运镜时建议使用实体着色模式。
+1. Open `SoulSociety.blend` in **Blender 4.5.15 LTS** and go to frame 1.
+2. In the 3D Viewport, press `Numpad 0` to enter camera view and `Spacebar` to play. To inspect a composition, jump to one of the [selected frames](#selected-frames).
+3. The city and surrounding forests can take time to load. Use Solid viewport shading for smoother playback while reviewing the camera move.
 
-## 建模脚本
+## Modeling scripts
 
-[建模脚本索引](modeling/README.md)按街巷、建筑、地貌、植被和相机列出核心模块与检查方法。后续修改请从 `SoulSociety.blend` 开始。建模脚本包含多轮增量操作，直接在完成版上批量运行 `build()` 会破坏已有布局。
+Start edits from the finished `.blend` file. The [script guide](modeling/README.md) maps each part of the scene to the modules that built it and explains how to run the geometry and camera checks.
 
-## 渲染设置
+**Do not run all the `build()` functions on the finished scene.** They apply incremental changes to earlier layouts and can overwrite parts of the current model.
 
-| 项目 | 设置 |
+## Render settings
+
+| Parameter | Setting |
 | --- | --- |
-| 时间线 | 1–1080 帧，24 fps |
-| 画面 | 工程默认 3840 × 2160，成片使用 2560 × 1440，100% |
-| 渲染 | Cycles，AgX，最多 192 采样，自适应阈值 0.018，OpenImageDenoise |
-| 相机 | 22 mm，景深，180° 快门 |
-| 成片输出 | 16 位 RGB PNG 序列，HEVC Main 10，BT.709，CRF 14 |
+| Timeline | Frames 1–1080 at 24 fps |
+| Resolution | 3840 × 2160 in the scene file, 2560 × 1440 at 100% for the final film |
+| Renderer | Cycles, AgX, up to 192 samples, adaptive noise threshold of 0.018, OpenImageDenoise |
+| Camera | 22 mm lens, depth of field, 180° shutter |
+| Output | 16-bit RGB PNG sequence encoded as HEVC Main 10, BT.709, CRF 14 |
 
-## 素材来源
+## Asset credits
 
-这是基于久保带人《BLEACH》制作的非官方同人场景。下列许可仅适用于对应的素材。
+This is an unofficial fan project based on Tite Kubo's *BLEACH*. The licenses below apply only to the assets listed.
 
-- 模型、纹理与环境光来自 [Poly Haven](https://polyhaven.com/license)，采用 CC0 许可。
-- 远山地貌参考美国地质调查局的 [USGS 3DEP 高程数据](https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3)，数据区块为 `n38w120`，属于公共领域。
-- 详细素材记录已保存在 Blender 工程的文本数据块中。
+- Models, textures and environment lighting come from [Poly Haven](https://polyhaven.com/license) under CC0.
+- The distant mountains use public-domain elevation data from the U.S. Geological Survey's [3D Elevation Program](https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3), tile `n38w120`.
+- The Blender file includes detailed source records in its text data-blocks.
 
-## 工程校验
+## Scene checksum
+
+SHA-256 for the full file after Git LFS checkout.
 
 ```text
 be448019faaa819748ad30ec7db956ffeb06c2dbf67fb868b621aea2eb37a18c  SoulSociety.blend
